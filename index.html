@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Ride with Friends</title>
+</head>
+<body>
+  <div id="loader">
+    <div class="logo"><span>Ride with</span> Friends</div>
+    <div class="road"><b></b></div>
+    <p id="loadText">Building the highway…</p>
+    <footer><span>Made by <b>Team Ashhk</b></span><i></i><span>Powered by <b>Alishhk</b></span></footer>
+  </div>
+  <canvas id="scene"></canvas>
+  <div id="brand">RIDE WITH FRIENDS</div>
+  <div id="fps"></div>
+  <div id="clock"></div>
+  <div id="objective"></div>
+  <div id="roomTag"></div>
+  <div id="status">
+    <div class="rings">
+      <div class="meter" title="Fuel"><b id="fuel"><u data-icon="fuel"></u></b></div>
+      <div class="meter" title="Bike"><b id="cond"><u data-icon="bike"></u></b></div>
+      <div class="meter" title="Food"><b id="food"><u data-icon="food"></u></b></div>
+      <div class="meter" title="Water"><b id="water"><u data-icon="water"></u></b></div>
+      <div class="meter" title="Energy"><b id="energy"><u data-icon="energy"></u></b></div>
+    </div>
+    <div id="money"></div>
+  </div>
+  <div id="help" class="panel">
+    <b>On foot:</b> WASD / arrows, Shift = run<br />
+    <b>Bike:</b> W accelerate, S brake (press again to reverse), A/D steer, Space hard brake<br />
+    E get on/off &nbsp; V camera &nbsp; H horn &nbsp; M sound<br />
+    J missions &nbsp; N map &nbsp; C garage &nbsp; F fuel/repair &nbsp; B roadside help &nbsp; T time &nbsp; G weather<br />
+    1–6 trip actions &nbsp; P photo &nbsp; R reset &nbsp; Esc pause &nbsp; Drag = look, wheel = zoom
+  </div>
+  <div id="dash"><div id="speed">0</div><small>km/h</small><div id="mode"></div></div>
+  <div id="prompt"></div>
+  <div id="actions"></div>
+  <button id="chat" hidden aria-label="Quick messages">💬</button>
+  <div id="phrases" hidden></div>
+  <canvas id="minimap" width="260" height="260" title="Map (N)"></canvas>
+  <div id="bigmap" hidden>
+    <canvas width="1100" height="440"></canvas>
+    <button id="mapClose">Close map</button>
+  </div>
+  <button id="photoBtn" aria-label="Photo mode" data-icon="camera"></button>
+  <button id="shot">⬇ Save photo</button>
+  <div id="fade">💤 Sleeping…</div>
+  <div id="menu">
+    <div class="card">
+      <h1><span>Ride with</span> Friends</h1>
+      <p class="tag">Ride together. Explore India. Live the journey.</p>
+      <button id="play">PLAY</button>
+      <div class="grid">
+        <button id="multiBtn">👥 Multiplayer</button>
+        <button id="missionsBtn">🎯 Missions</button>
+        <button id="garageBtn">🏍 Garage</button>
+        <button id="settingsBtn">⚙ Settings</button>
+      </div>
+      <button id="regionBtn">Destination: Gujarat</button>
+      <button id="restart" hidden>Restart</button>
+      <p id="error"></p>
+    </div>
+    <footer><span>Made by <b>Team Ashhk</b></span><i></i><span>Powered by <b>Alishhk</b></span></footer>
+  </div>
+  <div id="settings" class="overlay" hidden>
+    <h2>Settings</h2>
+    <div class="rows">
+      <label>Graphics <button id="quality">Graphics: Normal</button></label>
+      <label>Sound <button id="sound">Sound: On</button></label>
+      <label>Steering <button data-set="steer"></button></label>
+      <label>Phone button size <button data-set="size"></button></label>
+      <label>Controls help <button data-set="help"></button></label>
+      <label>FPS counter <button data-set="fps"></button></label>
+      <label>Screen <button id="full">Full screen</button></label>
+      <details><summary>Privacy</summary><p>No accounts, ads or tracking. In multiplayer your chosen name and in-game position are sent to the game server so friends can see you; they are not saved. Settings stay on this device.</p></details>
+    </div>
+    <button id="settingsBack">Back to menu</button>
+  </div>
+  <div id="missions" class="overlay" hidden>
+    <h2>Missions</h2>
+    <div id="list"></div>
+    <button id="cancel" hidden>Cancel active mission</button>
+    <button id="close">Back to ride</button>
+  </div>
+  <div id="garage" class="overlay" hidden>
+    <h2>Garage</h2>
+    <div id="rides"></div>
+    <div id="paints"></div>
+    <p id="garageStatus"></p>
+    <button id="garageBack">Ride</button>
+  </div>
+  <div id="lobby" class="overlay" hidden>
+    <h2>Multiplayer</h2>
+    <div id="outside" class="form">
+      <label>Your name <input id="pname" maxlength="16" autocomplete="off" /></label>
+      <label>Server <input id="server" autocomplete="off" /></label>
+      <button id="create">Create private room</button>
+      <label>Room code <input id="code" maxlength="6" autocomplete="off" /></label>
+      <button id="join">Join room</button>
+    </div>
+    <div id="inside" class="form" hidden>
+      <p>Room code <strong id="roomCode"></strong></p>
+      <ul id="roster"></ul>
+      <label>Invite link <input id="invite" readonly /></label>
+      <button id="copy">Copy invite</button>
+      <button id="ride">Ride</button>
+      <button id="leave">Leave room</button>
+      <button id="closeRoom">Close room for everyone</button>
+    </div>
+    <p id="netStatus"></p>
+    <button id="lobbyBack">Back to menu</button>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

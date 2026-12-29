@@ -1,0 +1,8 @@
+# Optional hosting with a fixed link (Render free plan; needs the project in a GitHub repository). Not yet tried.
+services:
+  - type: web
+    name: ride-with-friends
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
